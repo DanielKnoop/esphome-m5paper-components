@@ -1,0 +1,224 @@
+{
+  "format": 1,
+  "date": "2026-11-22",
+  "scope": "Active component source files and license texts; historical research indices are not active source manifests",
+  "original_contributions": "MIT, to the extent of rights held; does not override third-party licenses",
+  "files": [
+    {
+      "path": "components/gt911/__init__.py",
+      "sha256": "9509dcf92fc347d989a615e62430a2cdddf4d51accc2a3d1a59d2561a6a54cb7",
+      "license": "MIT",
+      "upstream": [
+        {
+          "repository": "esphome/esphome",
+          "ref": "2026.6.4",
+          "path": "esphome/components/gt911/__init__.py",
+          "sha256": "69af2aec929f4f6d19f40cc0ed5b03b2c70c987f20480a1ef33c179432318d68",
+          "usage": "adapted with source and modification notices"
+        }
+      ]
+    },
+    {
+      "path": "components/gt911/touchscreen/__init__.py",
+      "sha256": "d98111e513a5473a8b3eaa437eadcf37c0f6b74380b1579a9be1597659b65f44",
+      "license": "MIT",
+      "upstream": [
+        {
+          "repository": "esphome/esphome",
+          "ref": "2026.6.4",
+          "path": "esphome/components/gt911/touchscreen/__init__.py",
+          "sha256": "60a42794c23b3a38342d21410df49229efe79075b1ed04d15bbcd41d906eb4cd",
+          "usage": "adapted with source and modification notices"
+        }
+      ]
+    },
+    {
+      "path": "components/gt911/touchscreen/gt911_touchscreen.cpp",
+      "sha256": "b538bad0bc5703ef49343c043beeaf826a453a6bcdee3188a6cef1b3ef4b817c",
+      "license": "GPL-3.0-only",
+      "upstream": [
+        {
+          "repository": "esphome/esphome",
+          "ref": "2026.6.4",
+          "path": "esphome/components/gt911/touchscreen/gt911_touchscreen.cpp",
+          "sha256": "566bf6ac64e7917ae7ed8aece9f034d51a7216f90a259c2a0d38a43189cb6c5c",
+          "usage": "adapted with source and modification notices"
+        }
+      ]
+    },
+    {
+      "path": "components/gt911/touchscreen/gt911_touchscreen.h",
+      "sha256": "8860a72d1a7f904c71424da726a7d5a603ce7b4cd41598ae7b18aa53064f1e3f",
+      "license": "GPL-3.0-only",
+      "upstream": [
+        {
+          "repository": "esphome/esphome",
+          "ref": "2026.6.4",
+          "path": "esphome/components/gt911/touchscreen/gt911_touchscreen.h",
+          "sha256": "2e5dfbc7c4bad83afb77ef29a8d85b245cc913f6103514f012a2dbfd9b18bdc6",
+          "usage": "adapted with source and modification notices"
+        }
+      ]
+    },
+    {
+      "path": "components/m5paper_display/__init__.py",
+      "sha256": "3ae96ec55697fe7293d88656b802d4a7be608b8764745915e43adb15a481273f",
+      "license": "MIT",
+      "upstream": []
+    },
+    {
+      "path": "components/m5paper_display/display.py",
+      "sha256": "965e71195f0988995657c91ee0f3aa5136eb35b237b03634a9cabfd317223712",
+      "license": "MIT",
+      "upstream": []
+    },
+    {
+      "path": "components/m5paper_display/framebuffer.h",
+      "sha256": "7dbe3685eaf3311f04f16e97c50426fd53ed9b9d43f248b8d762345ea5f58248",
+      "license": "MIT",
+      "upstream": []
+    },
+    {
+      "path": "components/m5paper_display/refresh_budget.h",
+      "sha256": "bae7fe7a832c8f893e04198fe3917962d8e94bcab480392c74fdbdf92c578832",
+      "license": "MIT",
+      "upstream": []
+    },
+    {
+      "path": "components/m5paper_display/it8951_defines.h",
+      "sha256": "79c69555e9724926ce02307314d57223cc4c1bf01e44f955a5ad93afa9b2eba6",
+      "license": "MIT",
+      "upstream": [
+        {
+          "repository": "m5stack/M5EPD",
+          "ref": "ef1be61debdd8a93873b081f54363945c00c4056",
+          "path": "src/utility/IT8951_Defines.h",
+          "sha256": "b2cf7540f83a99237536d82280b9c6f0a0b00c1ba3daac1b201e1db6e2220a28",
+          "usage": "copied, with license and source prefix"
+        }
+      ]
+    },
+    {
+      "path": "components/m5paper_display/m5paper_display.cpp",
+      "sha256": "792b9f065f8d33a8ddd52b77ee0a75c8388b2de8ec296cdde7d27c22d597068a",
+      "license": "MIT",
+      "upstream": [
+        {
+          "repository": "m5stack/M5EPD",
+          "ref": "ef1be61debdd8a93873b081f54363945c00c4056",
+          "path": "src/M5EPD_Driver.cpp",
+          "sha256": "7d4d4e970639c84ac7974d1bfc9d3065317db543b9e9c0ae88b8182327f469f3",
+          "usage": "protocol reference for new ESPHome adapter"
+        }
+      ]
+    },
+    {
+      "path": "components/m5paper_display/m5paper_display.h",
+      "sha256": "d521d5ef2f670cb089a4893a307df448531e0f2b77530a983f42fbd86f31680d",
+      "license": "MIT",
+      "upstream": []
+    },
+    {
+      "path": "components/m5paper_power/__init__.py",
+      "sha256": "520197eaa07f483aa6021de001662660ee6acf313b2a91eec6ca535b65de1d4a",
+      "license": "MIT",
+      "upstream": []
+    },
+    {
+      "path": "components/m5paper_power/m5paper_power.h",
+      "sha256": "8a59ac7869f57748574ac90d2bad8071354c3f97ddc6f9b0f119330f0960b317",
+      "license": "MIT",
+      "upstream": []
+    },
+    {
+      "path": "components/pcf8563/__init__.py",
+      "sha256": "c6e20b3bfbf070418b332e3dff03fbbf8625cc1eb44d649fba0161b4e4b1e8cc",
+      "license": "MIT",
+      "upstream": [
+        {
+          "repository": "esphome/esphome",
+          "ref": "2026.6.4",
+          "path": "esphome/components/pcf8563/__init__.py",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "usage": "adapted with source and modification notices"
+        }
+      ]
+    },
+    {
+      "path": "components/pcf8563/pcf8563.cpp",
+      "sha256": "5e47e83328e7cf72d7ec0c6f4d8e9a834c6b27e980e1c8067447cea5b6329bf7",
+      "license": "GPL-3.0-only",
+      "upstream": [
+        {
+          "repository": "esphome/esphome",
+          "ref": "2026.6.4",
+          "path": "esphome/components/pcf8563/pcf8563.cpp",
+          "sha256": "19a342c8259c59d65fd035124b13b732b40662950e2e1fa30e1b38cffe23058a",
+          "usage": "adapted with source and modification notices"
+        }
+      ]
+    },
+    {
+      "path": "components/pcf8563/pcf8563.h",
+      "sha256": "3bf337a357bbd95a3a37d42fbc6e69b9b2e372673290dd5f8dfa266874ec8f29",
+      "license": "GPL-3.0-only",
+      "upstream": [
+        {
+          "repository": "esphome/esphome",
+          "ref": "2026.6.4",
+          "path": "esphome/components/pcf8563/pcf8563.h",
+          "sha256": "f6c9ecd679ef5c9840478ac70ed5b8dbdfa2c9fec0c968808693bd099c3d5934",
+          "usage": "adapted with source and modification notices"
+        }
+      ]
+    },
+    {
+      "path": "components/pcf8563/time.py",
+      "sha256": "f0f714b7f8b8e1df4bd4c01093ca9ba663ee05fe2364173afc0f710b41317a77",
+      "license": "MIT",
+      "upstream": [
+        {
+          "repository": "esphome/esphome",
+          "ref": "2026.6.4",
+          "path": "esphome/components/pcf8563/time.py",
+          "sha256": "d60dc141f59a8c7d5007617ac693577754f00170bf6d3878544ad0ec76b00c93",
+          "usage": "adapted with source and modification notices"
+        }
+      ]
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "bc37f31709e3b7caae21ddbc179693c833472085d5015b7fa0e59e6573292030",
+      "license": "MIT",
+      "upstream": []
+    },
+    {
+      "path": "LICENSES/M5Stack-MIT.txt",
+      "sha256": "e2840b213c290b9256b82367eefe148df010419619493bd93158e4a1ac4c1f03",
+      "license": "MIT",
+      "upstream": [
+        {
+          "repository": "m5stack/M5EPD",
+          "ref": "ef1be61debdd8a93873b081f54363945c00c4056",
+          "path": "LICENSE",
+          "sha256": "e2840b213c290b9256b82367eefe148df010419619493bd93158e4a1ac4c1f03",
+          "usage": "copied verbatim"
+        }
+      ]
+    },
+    {
+      "path": "LICENSES/ESPHome-LICENSE.txt",
+      "sha256": "1f312390122725ee382f85af00e3df84f2490cd8fa61b9ea172bc6591cc0ac63",
+      "license": "MIT AND GPL-3.0-only",
+      "upstream": [
+        {
+          "repository": "esphome/esphome",
+          "ref": "2026.6.4",
+          "path": "LICENSE",
+          "sha256": "1f312390122725ee382f85af00e3df84f2490cd8fa61b9ea172bc6591cc0ac63",
+          "usage": "copied verbatim"
+        }
+      ]
+    }
+  ]
+}

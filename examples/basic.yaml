@@ -1,0 +1,97 @@
+# SPDX-License-Identifier: MIT
+# Original M5Paper K049 only. No WLAN or Home Assistant configuration required.
+esphome:
+  name: m5paper-example
+  on_boot:
+    priority: -100
+    then:
+      - pcf8563.read_time: rtc_time
+      - component.update: epaper
+
+esp32:
+  board: esp32dev
+  framework:
+    type: arduino
+
+psram:
+logger:
+
+# For local development. See README for the GitHub external_components source.
+external_components:
+  - source:
+      type: local
+      path: ../components
+    components: [m5paper_display, m5paper_power, gt911, pcf8563]
+
+m5paper_power:
+  main_power_pin: GPIO2
+  aux_power_pin: GPIO5
+
+spi:
+  clk_pin: GPIO14
+  mosi_pin: GPIO12
+  miso_pin: GPIO13
+
+i2c:
+  sda: GPIO21
+  scl: GPIO22
+  frequency: 400kHz
+
+globals:
+  - id: tap_x
+    type: int
+    initial_value: '-1'
+  - id: tap_y
+    type: int
+    initial_value: '-1'
+
+display:
+  - platform: m5paper_display
+    id: epaper
+    cs_pin: GPIO15
+    reset_pin: GPIO23
+    busy_pin: GPIO27
+    rotation: 270
+    update_interval: never
+    lambda: |-
+      it.fill(Color::WHITE);
+      it.rectangle(20, 20, 500, 920, Color::BLACK);
+      it.filled_rectangle(50, 50, 100, 100, Color::BLACK);
+      if (id(tap_x) >= 0 && id(tap_y) >= 0) {
+        it.line(id(tap_x) - 10, id(tap_y), id(tap_x) + 10, id(tap_y), Color::BLACK);
+        it.line(id(tap_x), id(tap_y) - 10, id(tap_x), id(tap_y) + 10, Color::BLACK);
+      }
+
+touchscreen:
+  - platform: gt911
+    id: touch
+    display: epaper
+    interrupt_pin:
+      number: GPIO36
+      allow_other_uses: true
+    on_touch:
+      - lambda: |-
+          id(tap_x) = touch.x;
+          id(tap_y) = touch.y;
+      - component.update: epaper
+
+time:
+  - platform: pcf8563
+    id: rtc_time
+    timezone: UTC
+
+# A touch or the wheel button wakes the board. The sample stays awake for a
+# minute and then sleeps for a minute; these short timings are for testing.
+deep_sleep:
+  run_duration: 60s
+  sleep_duration: 60s
+  wakeup_pin:
+    number: GPIO38
+    inverted: true
+    mode:
+      input: true
+  esp32_ext1_wakeup:
+    pins:
+      - number: GPIO36
+        allow_other_uses: true
+    mode: ALL_LOW
