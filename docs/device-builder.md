@@ -14,7 +14,7 @@ settings. Add:
 packages:
   m5paper:
     url: https://github.com/DanielKnoop/esphome-m5paper-components
-    ref: main
+    ref: v0.2.0
     files:
       - packages/m5paper-lvgl.yaml
       - packages/demo-pages.yaml
@@ -58,7 +58,7 @@ Supported substitutions include:
 | `m5paper_sleep_duration` | `15min` | Timer wake interval |
 | `m5paper_cold_start_grace_ms` | `300000` | Initial maintenance grace, milliseconds |
 | `m5paper_timezone` | `UTC` | RTC timezone |
-| `m5paper_components_source` | GitHub main branch | Component source; use a fixed commit for deployed devices |
+| `m5paper_components_source` | GitHub v0.2.0 tag | Component source; use a fixed commit for deployed devices |
 
 Touch and wheel input restart the inactivity timer. A low or missing initial
 battery measurement causes protective sleep. The battery percentage is an

@@ -1,7 +1,7 @@
 # ESPHome components for the original M5Paper
 
 Hardware components for **M5Stack M5Paper K049** (ESP32, IT8951, GT911 and
-BM8563). The LVGL development path uses **ESPHome 2026.11.1**, Python 3.13 and the Arduino framework.
+BM8563). The LVGL path uses **ESPHome 2026.11.1**, Python 3.13 and the Arduino framework.
 Other M5Paper models, frameworks and ESPHome versions have not been validated.
 
 | Component | Purpose |
@@ -70,19 +70,19 @@ I2C and SPI stand-ins under ASan/UBSan. They cover framebuffer rotations and
 clipping, RTC validity, retained refresh budgeting, transport failures,
 controller recovery after INIT and RTC interrupt-pin restoration.
 
-Basic display operation, navigation and sleep/wake were exercised on hardware
-in an application using these components. The latest recovery changes have
-passed host tests, firmware compilation, OTA installation and a successful
-hardware display update. Repeated physical touch/wake verification and long-term
-reliability testing of these latest changes remain open. Battery life and sleep
-current have not been measured. The standalone example is compile-tested;
-it has not itself been flashed as part of this verification.
+Display operation, LVGL navigation, full cleaning and timer/touch/wheel wake
+were confirmed on hardware. A complete private application was built and
+uploaded from Home Assistant Device Builder. The two-page demo was exercised
+with a private network overlay; the standalone examples are compile-tested.
+See the [validation record](docs/validation.md) for the exact checks and limits.
+Long-term reliability, extended offline behavior, battery life and sleep current
+remain unverified or unmeasured.
 
 ## Sources and licenses
 
 The component READMEs link to the exact upstream files and describe local
 changes and licenses. This repository combines two directly adapted official
-ESPHome components with two original adapters. The display uses M5Stack's
+ESPHome components with two original adapters and an original frame scheduler. The display uses M5Stack's
 explicitly MIT-licensed M5EPD protocol reference and register definitions;
 the power adapter uses the manufacturer's board pin definitions.
 

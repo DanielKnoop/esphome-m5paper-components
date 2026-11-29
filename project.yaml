@@ -10,7 +10,7 @@ packages:
   pages: !include packages/demo-pages.yaml
 
 dashboard_import:
-  package_import_url: github://DanielKnoop/esphome-m5paper-components/project.yaml@main
+  package_import_url: github://DanielKnoop/esphome-m5paper-components/project.yaml@v0.2.0
   import_full_config: false
 
 api:

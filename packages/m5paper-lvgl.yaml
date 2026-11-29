@@ -4,7 +4,7 @@
 substitutions:
   name: m5paper
   friendly_name: M5Paper
-  m5paper_components_source: github://DanielKnoop/esphome-m5paper-components@main
+  m5paper_components_source: github://DanielKnoop/esphome-m5paper-components@v0.2.0
   m5paper_idle_timeout: 45s
   m5paper_sleep_duration: 15min
   m5paper_cold_start_grace_ms: '300000'

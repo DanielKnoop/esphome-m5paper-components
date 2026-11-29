@@ -35,6 +35,5 @@ local contributions do not change the license of the inherited files. Complete
 license texts are provided through [LICENSES.md](../../LICENSES.md).
 
 Host tests compile the actual driver and model RTC GPIO restoration and touch
-delivery for different wake causes. Physical wake reliability and long-term
-testing of the latest changes remain open; see the
-[validation notes](../../README.md#validation).
+delivery for different wake causes. Manual touch and wheel wake were verified on hardware. Longer reliability
+tests remain open; see the [validation record](../../docs/validation.md).
