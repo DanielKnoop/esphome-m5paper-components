@@ -26,7 +26,7 @@ def main():
         if not path.is_file() or sha256(path.read_bytes()) != item["sha256"]:
             raise SystemExit(f"Local checksum mismatch: {item['path']}")
         expected.add(item["path"])
-        for source in item.get("upstream", []):
+        for source in item.get("upstream", []) + item.get("design_references", []):
             key = (source["repository"], source["ref"], source["path"])
             if key in upstream and upstream[key] != source["sha256"]:
                 raise SystemExit(f"Conflicting source checksums: {key}")
@@ -47,7 +47,7 @@ def main():
                 if sha256(response.read()) != digest:
                     raise SystemExit(f"Upstream checksum mismatch: {repository}/{ref}/{path}")
     print(f"Verified {len(manifest['files'])} local files" +
-          (f" and {len(upstream)} pinned upstream sources" if args.upstream else ""))
+          (f" and {len(upstream)} pinned source references" if args.upstream else ""))
 
 
 if __name__ == "__main__":

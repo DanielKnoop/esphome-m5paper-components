@@ -6,10 +6,10 @@ Other M5Paper models, frameworks and ESPHome versions have not been validated.
 
 | Component | Purpose |
 | --- | --- |
-| `m5paper_display` | IT8951 adapter with 4-bit framebuffer, A2 updates and periodic INIT/GC16 cleaning |
-| `m5paper_power` | Holds the board's main and auxiliary power pins across deep sleep |
-| `gt911` | ESPHome GT911 driver with input-only interrupt support, RTC pin restoration and stale-touch handling |
-| `pcf8563` | ESPHome RTC driver adapted for BM8563 weekday and invalid-clock handling |
+| [`m5paper_display`](components/m5paper_display/README.md) | IT8951 adapter with 4-bit framebuffer, A2 updates and periodic INIT/GC16 cleaning |
+| [`m5paper_power`](components/m5paper_power/README.md) | Holds the board's main and auxiliary power pins across deep sleep |
+| [`gt911`](components/gt911/README.md) | ESPHome GT911 driver with input-only interrupt support, RTC pin restoration and stale-touch handling |
+| [`pcf8563`](components/pcf8563/README.md) | ESPHome RTC driver adapted for BM8563 weekday and invalid-clock handling |
 
 ## Usage
 
@@ -68,6 +68,17 @@ current have not been measured. The standalone example is compile-tested;
 it has not itself been flashed as part of this verification.
 
 ## Sources and licenses
+
+The component READMEs link to the exact upstream files and describe local
+changes and licenses. This repository combines two directly adapted official
+ESPHome components with two original adapters. The display uses M5Stack's
+explicitly MIT-licensed M5EPD protocol reference and register definitions;
+the power adapter uses the manufacturer's board pin definitions.
+
+These sources were selected to replace an earlier component-fork chain whose
+complete licensing could not be established. The old fork code and its history
+are excluded. Copied/adapted sources and hardware design references are
+distinguished in the source inventory.
 
 Original contributions are MIT where the author holds the rights. Adapted
 ESPHome C++ files remain GPLv3; the combined firmware is not exclusively MIT.

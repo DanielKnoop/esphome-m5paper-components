@@ -24,6 +24,12 @@ local checksums. `tools/verify_sources.py` checks the local inventory; its
 `--upstream` option also checks the pinned upstream files. The historical
 dashboard and its unrelated component fork chain are not included.
 
+Each component has its own README with direct upstream links and a description
+of local changes. `upstream` entries identify copied/adapted code or protocol
+references; separate `design_references` entries identify manufacturer hardware
+information consulted for original code. Both kinds of reference are pinned
+and checked by `--upstream`.
+
 Firmware combining these components contains GPLv3 code. Distribution must
 meet the applicable GPLv3 source requirements, including modifications and
 build scripts needed to reproduce it. ESPHome, Arduino, ESP-IDF and other

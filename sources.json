@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "date": "2026-11-22",
+  "date": "2026-11-29",
   "scope": "Active component source files and license texts; historical research indices are not active source manifests",
   "original_contributions": "MIT, to the extent of rights held; does not override third-party licenses",
   "files": [
@@ -128,7 +128,16 @@
       "path": "components/m5paper_power/m5paper_power.h",
       "sha256": "8a59ac7869f57748574ac90d2bad8071354c3f97ddc6f9b0f119330f0960b317",
       "license": "MIT",
-      "upstream": []
+      "upstream": [],
+      "design_references": [
+        {
+          "repository": "m5stack/M5EPD",
+          "ref": "ef1be61debdd8a93873b081f54363945c00c4056",
+          "path": "src/M5EPD.h",
+          "sha256": "96f35b0d69fa459a7c73df2defc55390e7788bfa4b2d5d624d44250d67fec434",
+          "usage": "manufacturer power pin definitions; reference for original adapter, no code copied"
+        }
+      ]
     },
     {
       "path": "components/pcf8563/__init__.py",
