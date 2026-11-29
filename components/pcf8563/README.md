@@ -2,7 +2,7 @@
 
 Locally adapted **ESPHome PCF8563** driver, used with the compatible clock
 register layout of the original M5Paper K049's BM8563. Tested with ESPHome
-**2026.6.4** and the ESP32 Arduino framework.
+**2026.11.1** and the ESP32 Arduino framework.
 
 ## Origin
 

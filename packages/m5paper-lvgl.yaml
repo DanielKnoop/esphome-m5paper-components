@@ -1,0 +1,284 @@
+# SPDX-License-Identifier: MIT
+# Public hardware/runtime package. Application pages and network credentials
+# belong in the adopting device's configuration.
+substitutions:
+  name: m5paper
+  friendly_name: M5Paper
+  m5paper_components_source: github://DanielKnoop/esphome-m5paper-components@main
+  m5paper_idle_timeout: 45s
+  m5paper_sleep_duration: 15min
+  m5paper_cold_start_grace_ms: '300000'
+  m5paper_timezone: UTC
+
+esphome:
+  name: ${name}
+  friendly_name: ${friendly_name}
+  min_version: 2026.11.1
+  project:
+    name: DanielKnoop.m5paper-lvgl
+    version: 0.2.0
+  on_boot:
+    priority: -100
+    then:
+      - pcf8563.read_time: m5paper_rtc
+      - delay: 500ms
+      - lambda: 'id(m5paper_input_ready) = true;'
+      - lvgl.resume:
+          id: m5paper_lvgl
+      - wait_until:
+          condition:
+            lambda: 'return std::isfinite(id(m5paper_battery).state);'
+          timeout: 2s
+      - if:
+          condition:
+            lambda: 'return !std::isfinite(id(m5paper_battery).state) || id(m5paper_battery).state < 5;'
+          then:
+            - script.execute: m5paper_force_sleep
+      - script.execute: m5paper_inactivity
+
+esp32:
+  board: esp32dev
+  framework:
+    type: arduino
+
+psram:
+logger:
+
+external_components:
+  - source: ${m5paper_components_source}
+    components: [m5paper_display, m5paper_power, gt911, pcf8563, m5paper_ui]
+
+m5paper_power:
+  main_power_pin: GPIO2
+  aux_power_pin: GPIO5
+
+spi:
+  clk_pin: GPIO14
+  mosi_pin: GPIO12
+  miso_pin: GPIO13
+
+i2c:
+  sda: GPIO21
+  scl: GPIO22
+  frequency: 400kHz
+
+display:
+  - platform: m5paper_display
+    id: m5paper_epaper
+    cs_pin: GPIO15
+    reset_pin: GPIO23
+    busy_pin: GPIO27
+    auto_clear_enabled: false
+    update_interval: never
+
+m5paper_ui:
+  id: m5paper_frames
+  display_id: m5paper_epaper
+  debounce: 100ms
+  min_interval: 250ms
+  max_delay: 1s
+
+touchscreen:
+  - platform: gt911
+    id: m5paper_touch
+    display: m5paper_epaper
+    interrupt_pin:
+      number: GPIO36
+      allow_other_uses: true
+    # GT911 raw coordinates match portrait orientation. LVGL receives native
+    # landscape coordinates and applies its inverse rotation to input.
+    transform:
+      swap_xy: true
+      mirror_y: true
+    on_touch:
+      - script.execute: m5paper_inactivity
+
+lvgl:
+  id: m5paper_lvgl
+  displays: [m5paper_epaper]
+  touchscreens: [m5paper_touch]
+  rotation: 270
+  buffer_size: 25%
+  default_font: montserrat_32
+  paused: true
+  resume_on_input: false
+  update_when_display_idle: false
+  on_draw_end:
+    - m5paper_ui.request_update: m5paper_frames
+  bg_color: 0xFFFFFF
+  text_color: 0x000000
+  theme:
+    button:
+      bg_color: 0xFFFFFF
+      text_color: 0x000000
+      border_color: 0x000000
+      border_width: 2
+      radius: 0
+      shadow_width: 0
+      pressed:
+        bg_color: 0xFFFFFF
+        text_color: 0x000000
+      checked:
+        bg_color: 0x000000
+        text_color: 0xFFFFFF
+
+globals:
+  - id: m5paper_input_ready
+    type: bool
+    initial_value: 'false'
+
+time:
+  - platform: pcf8563
+    id: m5paper_rtc
+    timezone: ${m5paper_timezone}
+
+switch:
+  - platform: template
+    id: m5paper_stay_awake
+    name: Stay awake
+    entity_category: config
+    optimistic: true
+    restore_mode: RESTORE_DEFAULT_OFF
+    on_turn_on:
+      - script.stop: m5paper_inactivity
+    on_turn_off:
+      - script.execute: m5paper_inactivity
+
+script:
+  - id: m5paper_before_sleep
+    then: []
+  - id: m5paper_inactivity
+    mode: restart
+    then:
+      - delay: ${m5paper_idle_timeout}
+      - if:
+          condition:
+            switch.is_off: m5paper_stay_awake
+          then:
+            - if:
+                condition:
+                  lambda: 'return esp_reset_reason() == ESP_RST_DEEPSLEEP || millis() >= ${m5paper_cold_start_grace_ms};'
+                then:
+                  - script.execute: m5paper_force_sleep
+                else:
+                  - script.execute: m5paper_inactivity
+  - id: m5paper_force_sleep
+    mode: single
+    then:
+      - script.execute: m5paper_before_sleep
+      - script.wait: m5paper_before_sleep
+      - lvgl.pause:
+          id: m5paper_lvgl
+          show_snow: false
+      - m5paper_ui.flush: m5paper_frames
+      - lambda: |-
+          #ifdef USE_WIFI
+          esphome::wifi::global_wifi_component->disable();
+          #endif
+      - deep_sleep.enter: m5paper_sleep
+
+deep_sleep:
+  id: m5paper_sleep
+  sleep_duration: ${m5paper_sleep_duration}
+  wakeup_pin:
+    number: GPIO38
+    inverted: true
+    mode:
+      input: true
+    allow_other_uses: true
+  esp32_ext1_wakeup:
+    pins:
+      - number: GPIO36
+        allow_other_uses: true
+    mode: ALL_LOW
+
+binary_sensor:
+  - platform: gpio
+    id: m5paper_wheel
+    name: Wheel button
+    pin:
+      number: GPIO38
+      inverted: true
+      mode:
+        input: true
+      allow_other_uses: true
+    on_press:
+      - if:
+          condition:
+            lambda: 'return id(m5paper_input_ready);'
+          then:
+            - lvgl.page.next:
+                id: m5paper_lvgl
+                animation: NONE
+                time: 0ms
+            - script.execute: m5paper_inactivity
+
+sensor:
+  - platform: adc
+    id: m5paper_voltage
+    name: Battery voltage
+    pin: GPIO35
+    attenuation: auto
+    update_interval: 30s
+    filters:
+      - multiply: 2.0
+    on_value:
+      - sensor.template.publish:
+          id: m5paper_battery
+          state: !lambda 'return std::isfinite(x) ? std::clamp((x - 3.3f) / 0.9f * 100.0f, 0.0f, 100.0f) : NAN;'
+      - if:
+          condition:
+            lambda: 'return id(m5paper_input_ready) && std::isfinite(x) && x < 3.345f;'
+          then:
+            - script.execute: m5paper_force_sleep
+  - platform: template
+    id: m5paper_battery
+    name: Battery
+    unit_of_measurement: '%'
+    accuracy_decimals: 0
+    update_interval: never
+  - platform: template
+    name: Display errors
+    entity_category: diagnostic
+    accuracy_decimals: 0
+    update_interval: 5s
+    lambda: 'return id(m5paper_epaper)->get_failed_updates();'
+  - platform: template
+    name: Display recoveries
+    entity_category: diagnostic
+    accuracy_decimals: 0
+    update_interval: 5s
+    lambda: 'return id(m5paper_epaper)->get_recovered_updates();'
+  - platform: template
+    name: Display starts
+    entity_category: diagnostic
+    accuracy_decimals: 0
+    update_interval: 5s
+    lambda: 'return id(m5paper_epaper)->get_boot_count();'
+  - platform: template
+    name: UI frames
+    entity_category: diagnostic
+    accuracy_decimals: 0
+    update_interval: 5s
+    lambda: 'return id(m5paper_frames)->get_render_count();'
+
+text_sensor:
+  - platform: template
+    id: m5paper_wake_reason
+    name: Wake reason
+    entity_category: diagnostic
+    update_interval: 5s
+    lambda: |-
+      if (esp_reset_reason() != ESP_RST_DEEPSLEEP)
+        return std::string("reset ") + std::to_string(esp_reset_reason());
+      switch (esp_sleep_get_wakeup_cause()) {
+        case ESP_SLEEP_WAKEUP_EXT0: return std::string("wheel");
+        case ESP_SLEEP_WAKEUP_EXT1: return std::string("touch");
+        case ESP_SLEEP_WAKEUP_TIMER: return std::string("timer");
+        default: return std::string("other");
+      }
+  - platform: template
+    name: Display last error
+    entity_category: diagnostic
+    update_interval: 5s
+    lambda: 'return std::string(id(m5paper_epaper)->get_last_error());'

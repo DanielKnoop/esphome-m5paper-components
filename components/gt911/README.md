@@ -1,7 +1,7 @@
 # GT911 touchscreen
 
 Locally adapted **ESPHome GT911** driver for the original M5Paper K049.
-Tested with ESPHome **2026.6.4** and the ESP32 Arduino framework.
+Tested with ESPHome **2026.11.1** and the ESP32 Arduino framework.
 
 ## Origin
 

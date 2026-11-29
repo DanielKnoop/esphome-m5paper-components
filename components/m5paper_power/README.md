@@ -31,7 +31,7 @@ m5paper_power:
   aux_power_pin: GPIO5
 ```
 
-Tested with ESPHome **2026.6.4**, ESP32 and the Arduino framework. The component
+Tested with ESPHome **2026.11.1**, ESP32 and the Arduino framework. The component
 does not measure battery voltage or provide a shutdown action. Sleep current
 and battery life have not been measured; the auxiliary rail remains enabled.
 See the [complete example](../../examples/basic.yaml) for board wiring.

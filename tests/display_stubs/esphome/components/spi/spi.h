@@ -13,6 +13,7 @@ struct Bus {
   int power_cycles{0};
   std::vector<uint16_t> words;
   std::vector<int> word_operations;
+  std::vector<uint8_t> payload;
   void step() { ++operations; }
 };
 inline Bus bus;
@@ -22,7 +23,9 @@ template<int, int, int, int> class SPIDevice {
   void enable() { bus.selected = true; }
   void disable() { bus.selected = false; }
   void write_byte16(uint16_t w) { bus.step(); bus.words.push_back(w); bus.word_operations.push_back(bus.operations); }
-  void write_array(const uint8_t *, size_t) { bus.step(); }
+  void write_array(const uint8_t *data, size_t size) {
+    bus.step(); bus.payload.insert(bus.payload.end(), data, data + size);
+  }
   void read_array(uint8_t *data, size_t count) {
     bus.step(); memset(data, bus.busy_waveform ? 1 : 0, count);
   }

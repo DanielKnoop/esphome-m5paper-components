@@ -68,7 +68,7 @@
     },
     {
       "path": "components/m5paper_display/display.py",
-      "sha256": "965e71195f0988995657c91ee0f3aa5136eb35b237b03634a9cabfd317223712",
+      "sha256": "699fd0fec750544d1faf77f4bcebcabc281e541be2bd53ef02543ec589c97cb7",
       "license": "MIT",
       "upstream": []
     },
@@ -100,7 +100,7 @@
     },
     {
       "path": "components/m5paper_display/m5paper_display.cpp",
-      "sha256": "792b9f065f8d33a8ddd52b77ee0a75c8388b2de8ec296cdde7d27c22d597068a",
+      "sha256": "c3eb5b48761196d000df3436e4c4c5dce00a143615c08c50f7ac25cba1d69ea1",
       "license": "MIT",
       "upstream": [
         {
@@ -114,7 +114,7 @@
     },
     {
       "path": "components/m5paper_display/m5paper_display.h",
-      "sha256": "d521d5ef2f670cb089a4893a307df448531e0f2b77530a983f42fbd86f31680d",
+      "sha256": "2833664824f0a1937cdca244aa8132f1951a3bf71ca609d8fc72b08a28ce38c7",
       "license": "MIT",
       "upstream": []
     },
@@ -228,6 +228,18 @@
           "usage": "copied verbatim"
         }
       ]
+    },
+    {
+      "path": "components/m5paper_ui/__init__.py",
+      "sha256": "8d1c54c8f24fb326378e837959dddc5f2e595157d7cad906f936be31f82e2427",
+      "license": "MIT",
+      "upstream": []
+    },
+    {
+      "path": "components/m5paper_ui/m5paper_ui.h",
+      "sha256": "068e6d57be6b45f840b2e70c63b40ea6c2cef11425a4dafe4979aa44b616c89a",
+      "license": "MIT",
+      "upstream": []
     }
   ]
 }

@@ -6,6 +6,7 @@ It does not replace the licenses of adapted files.
 | Files | License and source |
 | --- | --- |
 | `components/m5paper_power/` | MIT, original board power adapter |
+| `components/m5paper_ui/` | MIT, original complete-frame scheduler |
 | `components/m5paper_display/` except register header | MIT, original ESPHome adapter based on the M5EPD protocol |
 | `components/m5paper_display/it8951_defines.h` | MIT, Copyright M5Stack; M5EPD `ef1be61debdd8a93873b081f54363945c00c4056` |
 | `components/gt911/**/*.cpp`, `components/gt911/**/*.h` | GPLv3, ESPHome `2026.6.4`, local modifications identified in source |

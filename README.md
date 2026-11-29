@@ -1,7 +1,7 @@
 # ESPHome components for the original M5Paper
 
 Hardware components for **M5Stack M5Paper K049** (ESP32, IT8951, GT911 and
-BM8563). Tested with **ESPHome 2026.6.4**, Python 3.13 and the Arduino framework.
+BM8563). The LVGL development path uses **ESPHome 2026.11.1**, Python 3.13 and the Arduino framework.
 Other M5Paper models, frameworks and ESPHome versions have not been validated.
 
 | Component | Purpose |
@@ -10,6 +10,16 @@ Other M5Paper models, frameworks and ESPHome versions have not been validated.
 | [`m5paper_power`](components/m5paper_power/README.md) | Holds the board's main and auxiliary power pins across deep sleep |
 | [`gt911`](components/gt911/README.md) | ESPHome GT911 driver with input-only interrupt support, RTC pin restoration and stale-touch handling |
 | [`pcf8563`](components/pcf8563/README.md) | ESPHome RTC driver adapted for BM8563 weekday and invalid-clock handling |
+| [`m5paper_ui`](components/m5paper_ui/README.md) | Coalesces complete LVGL frames and flushes pending frames before sleep |
+
+## Home Assistant Device Builder and LVGL
+
+The [Device Builder guide](docs/device-builder.md) describes the reusable
+[hardware/runtime package](packages/m5paper-lvgl.yaml), neutral
+[demo pages](packages/demo-pages.yaml) and [adoptable project](project.yaml).
+Pages and widgets are ordinary ESPHome LVGL YAML; builds and OTA updates can
+run in Home Assistant. The local [LVGL example](examples/lvgl.yaml) is for
+development. The earlier lambda-based [example](examples/basic.yaml) is retained.
 
 ## Usage
 
@@ -52,6 +62,7 @@ python3 -m venv .venv
 python3 tools/test.py
 python3 tools/verify_sources.py
 .venv/bin/esphome compile examples/basic.yaml
+.venv/bin/esphome compile examples/lvgl.yaml
 ```
 
 Host tests require `clang++` and run the actual C++ implementations with GPIO,

@@ -43,7 +43,7 @@ class M5PaperDisplay : public display::DisplayBuffer,
   bool arguments_(uint16_t command, const uint16_t *values, size_t count);
   bool register_(uint16_t address, uint16_t value);
   bool idle_();
-  bool transfer_();
+  bool transfer_(bool white = false);
   bool refresh_(uint16_t mode);
   bool initialize_controller_(bool reset);
   bool render_attempt_(bool full);
@@ -59,7 +59,7 @@ class M5PaperDisplay : public display::DisplayBuffer,
 
 template<typename... Ts> class FullRefreshAction : public Action<Ts...>, public Parented<M5PaperDisplay> {
  public:
-  void play(Ts... x) override { this->parent_->full_refresh(); }
+  void play(const Ts &...x) override { this->parent_->full_refresh(); }
 };
 
 }  // namespace esphome::m5paper_display

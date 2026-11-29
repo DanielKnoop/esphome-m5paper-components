@@ -1,7 +1,7 @@
 # M5Paper display
 
 ESPHome display adapter for the original **M5Paper K049** and its IT8951
-controller. Tested with ESPHome **2026.6.4**, ESP32 and the Arduino framework.
+controller. Tested with ESPHome **2026.11.1**, ESP32 and the Arduino framework.
 
 ## Origin
 
@@ -26,6 +26,8 @@ licensing of all its inherited contributions could not be established.
 - Bounded transport waits, SPI chip-select release on errors, and one
   controller power-cycle/full-redraw attempt after an update failure.
 - RTC-memory diagnostic counters and last error phase.
+- White INIT data is streamed separately, preserving the framebuffer painted
+  by LVGL during both cleaning and controller recovery.
 
 `reset_pin` is GPIO23, the controller's **power-enable** pin. Fixed controller
 RAM address `0x001236E0` and VCOM 2300 mV target this board. The complete wiring

@@ -33,7 +33,9 @@ async def to_code(config):
     for name in (CONF_RESET_PIN, CONF_BUSY_PIN):
         pin = await cg.gpio_pin_expression(config[name])
         cg.add(getattr(var, f"set_{name}")(pin))
-    if CONF_LAMBDA in config:
+    if hasattr(display, "add_writer"):
+        await display.add_writer(var, config)
+    elif CONF_LAMBDA in config:
         writer = await cg.process_lambda(
             config[CONF_LAMBDA], [(display.DisplayRef, "it")], return_type=cg.void
         )

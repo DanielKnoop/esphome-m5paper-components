@@ -203,7 +203,7 @@ void M5PaperDisplay::fast_fill_rect(int x, int y, int w, int h, bool ink) {
   App.feed_wdt();
 }
 
-bool M5PaperDisplay::transfer_() {
+bool M5PaperDisplay::transfer_(bool white) {
   const uint16_t area[] = {
       (IT8951_LDIMG_B_ENDIAN << 8) | (IT8951_4BPP << 4), 0, 0, FrameBuffer::WIDTH, FrameBuffer::HEIGHT};
   if (!register_(IT8951_LISAR + 2, MEMORY_HIGH) || !register_(IT8951_LISAR, MEMORY_LOW) ||
@@ -213,9 +213,13 @@ bool M5PaperDisplay::transfer_() {
   write_byte16(0x0000);
   const bool ok = ready_();
   if (ok) {
+    // INIT must not destroy a framebuffer painted by an external renderer
+    // such as LVGL: unlike a lambda, it is not repainted by do_update_().
+    uint8_t white_chunk[512];
+    if (white) std::fill_n(white_chunk, sizeof(white_chunk), 0xFF);
     for (size_t offset = 0; offset < FrameBuffer::BYTES; offset += 512) {
       const size_t count = std::min<size_t>(512, FrameBuffer::BYTES - offset);
-      write_array(buffer_ + offset, count);
+      write_array(white ? white_chunk : buffer_ + offset, count);
       App.feed_wdt();
     }
   }
@@ -233,9 +237,8 @@ bool M5PaperDisplay::render_attempt_(bool full) {
   stage = Stage::RUN;
   bool ok = command_(IT8951_TCON_SYS_RUN) && idle_();
   if (ok && full) {
-    clear();
     stage = Stage::INIT_TRANSFER;
-    ok = transfer_();
+    ok = transfer_(true);
     if (ok) {
       stage = Stage::INIT_REFRESH;
       ok = refresh_(0);  // INIT removes accumulated ghosting.

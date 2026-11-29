@@ -20,6 +20,7 @@ class DisplayBuffer : public Display {
   ~DisplayBuffer() { free(buffer_); }
   virtual DisplayType get_display_type() = 0;
   virtual void clear() {}
+  bool external_writer{false};
   struct Clipping { bool is_set() { return false; } };
   Clipping get_clipping() { return {}; }
   int get_rotation() { return 0; }
@@ -28,7 +29,7 @@ class DisplayBuffer : public Display {
   virtual int get_height_internal() = 0;
   virtual void draw_absolute_pixel_internal(int, int, Color) = 0;
   void init_internal_(size_t size) { buffer_ = static_cast<uint8_t *>(malloc(size)); clear(); }
-  void do_update_() { fill(Color::BLACK); }
+  void do_update_() { if (!external_writer) fill(Color::BLACK); }
   uint8_t *buffer_{nullptr};
 };
 }

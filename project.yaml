@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: MIT
+# Import this into ESPHome Device Builder. Keep its generated per-device
+# network, encrypted API and OTA settings in the adopting configuration.
+substitutions:
+  name: m5paper
+  friendly_name: M5Paper
+
+packages:
+  hardware: !include packages/m5paper-lvgl.yaml
+  pages: !include packages/demo-pages.yaml
+
+dashboard_import:
+  package_import_url: github://DanielKnoop/esphome-m5paper-components/project.yaml@main
+  import_full_config: false
+
+api:
+
+ota:
+  - platform: esphome
+
+wifi:
+  ap:
+
+captive_portal:

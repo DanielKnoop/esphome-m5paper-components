@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# Local development example; no private account, network or HA entities.
+substitutions:
+  name: m5paper-lvgl-demo
+  friendly_name: M5Paper LVGL demo
+  m5paper_components_source: ../components
+
+packages:
+  m5paper: !include ../packages/m5paper-lvgl.yaml
+  pages: !include ../packages/demo-pages.yaml
+

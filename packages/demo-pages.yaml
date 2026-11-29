@@ -1,0 +1,70 @@
+# SPDX-License-Identifier: MIT
+globals:
+  - id: demo_count
+    type: int
+    initial_value: '0'
+
+lvgl:
+  pages:
+    - id: demo_home
+      widgets:
+        - label:
+            text: M5Paper LVGL
+            align: TOP_MID
+            y: 35
+        - label:
+            text: ESPHome 2026.11.1
+            align: TOP_MID
+            y: 100
+        - label:
+            id: demo_count_label
+            text: 'Count: 0'
+            align: CENTER
+            y: -110
+        - button:
+            align: CENTER
+            width: 440
+            height: 120
+            text: Count +1
+            on_click:
+              - lambda: '++id(demo_count);'
+              - lvgl.label.update:
+                  id: demo_count_label
+                  text:
+                    format: 'Count: %d'
+                    args: [id(demo_count)]
+        - button:
+            align: BOTTOM_MID
+            y: -40
+            width: 440
+            height: 120
+            text: Second page
+            on_click:
+              - lvgl.page.show:
+                  id: demo_second
+                  animation: NONE
+                  time: 0ms
+    - id: demo_second
+      widgets:
+        - label:
+            text: Second page
+            align: TOP_MID
+            y: 35
+        - button:
+            align: CENTER
+            width: 440
+            height: 120
+            text: Clean display
+            on_click:
+              - m5paper_display.full_refresh: m5paper_epaper
+        - button:
+            align: BOTTOM_MID
+            y: -40
+            width: 440
+            height: 120
+            text: Back
+            on_click:
+              - lvgl.page.show:
+                  id: demo_home
+                  animation: NONE
+                  time: 0ms

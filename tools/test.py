@@ -19,6 +19,7 @@ def main():
                     'components/m5paper_display/m5paper_display.cpp'],
         'touch': ['-I', 'tests/touch_stubs', 'tests/test_touch.cpp',
                   'components/gt911/touchscreen/gt911_touchscreen.cpp'],
+        'ui': ['-I', 'tests/ui_stubs', '-I', 'tests/display_stubs', 'tests/test_ui.cpp'],
     }
     for name, arguments in tests.items():
         binary = target / name

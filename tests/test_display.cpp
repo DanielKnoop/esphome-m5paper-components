@@ -4,8 +4,14 @@
 #include <esp_system.h>
 #include <cassert>
 #include <iostream>
+#include <type_traits>
 using namespace esphome;
 using m5paper_display::M5PaperDisplay;
+static_assert(!std::is_abstract_v<m5paper_display::FullRefreshAction<bool, void *>>);
+class ExternalDisplay : public M5PaperDisplay {
+ public:
+  const uint8_t *pixels() const { return buffer_; }
+};
 
 void setup(M5PaperDisplay &d, InternalGPIOPin &power, InternalGPIOPin &busy) {
   d.set_reset_pin(&power);
@@ -108,5 +114,29 @@ int main() {
   assert(stale_wake.get_recovered_updates() == recovered_before + 2);
   assert(std::string(stale_wake.get_last_error()) == "controller initialization");
   update(stale_wake, {0, 2});
+  ExternalDisplay external;
+  spi::bus = {};
+  setup(external, power, busy);
+  external.external_writer = true;
+  external.fill(Color::WHITE);
+  external.fast_fill_rect(0, 0, 1, 1, true);
+  assert(external.pixels()[0] == 0x0F);
+  const size_t bytes = m5paper_display::FrameBuffer::BYTES;
+  // A full clean sends white independently of the external renderer's image.
+  spi::bus = {};
+  external.full_refresh();
+  assert(external.last_update_ok() && external.pixels()[0] == 0x0F);
+  assert(spi::bus.payload.size() == bytes * 2);
+  assert(std::all_of(spi::bus.payload.begin(), spi::bus.payload.begin() + bytes,
+                     [](uint8_t p) { return p == 0xFF; }));
+  assert(spi::bus.payload[bytes] == 0x0F);
+  // The same image also survives a reset/retry after INIT has erased the panel.
+  spi::bus = {};
+  spi::bus.fail_at = fail_after_init;
+  spi::bus.reset_clears_failure = true;
+  external.full_refresh();
+  assert(external.last_update_ok() && external.pixels()[0] == 0x0F);
+  assert(spi::bus.payload.back() == 0xFF);
+  assert(spi::bus.payload[spi::bus.payload.size() - bytes] == 0x0F);
   std::cout << "Actual display driver: budget, retention, SPI failures and recovery passed\n";
 }
