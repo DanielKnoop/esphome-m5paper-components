@@ -21,6 +21,9 @@ esphome:
     priority: -100
     then:
       - pcf8563.read_time: m5paper_rtc
+      # Do not depend on the ADC poller's initial scheduling phase. A short
+      # wake must have a fresh battery sample before the protective decision.
+      - component.update: m5paper_voltage
       - delay: 500ms
       - lambda: 'id(m5paper_input_ready) = true;'
       - lvgl.resume:

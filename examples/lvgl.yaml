@@ -8,4 +8,3 @@ substitutions:
 packages:
   m5paper: !include ../packages/m5paper-lvgl.yaml
   pages: !include ../packages/demo-pages.yaml
-
